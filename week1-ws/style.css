@@ -1,0 +1,28 @@
+#main-title{
+	color:green;
+	display: flex;
+	justify-content: center;
+	margin: 50px;
+}
+.navi{
+
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	margin-bottom:40px ;
+
+
+}
+.title-second{
+	font-size: 20px;
+	display: flex;
+	justify-content: center;
+	margin-bottom:30px
+}
+.title-third{
+	font-size: 20px;
+	display: flex;
+	justify-content: center;
+	margin-bottom:30px
+
+}
