@@ -1,76 +1,50 @@
 
 <?php
+require_once 'functions.php';
 
-require_once'functions.php';
-
-$courses=[
-   ["title" => "Web Development Basic",
+$courses = [
+    [
+        "title" => "Web Development Basic",
         "description" => "Build pages with HTML, CSS and a little JavaScript",
         "image" => "https://picsum.photos/seed/webdev/400/240",
         "alt" => "Laptop showing HTML code in an editor",
         "category" => [
             "Level" => "Beginner",
-            "Length" => 6]],
-
-    ["title" => "Databases with SQL",
+            "Length" => 6
+        ]
+    ],
+    [
+        "title" => "Databases with SQL",
         "description" => "Design tables, write queries and understand relationships",
         "image" => "https://picsum.photos/seed/database/400/240",
         "alt" => "Server racks representing databases",
         "category" => [
-            "Level" => "intermediate",
-            "Length" => 10]],
-
-    ["title" => "Math for computing",
+            "Level" => "Intermediate",
+            "Length" => 10
+        ]
+    ],
+    [
+        "title" => "Math for computing",
         "description" => "Logic, sets and algebra explained with real examples",
         "image" => "https://picsum.photos/seed/maths/400/240",
         "alt" => "Notebook filled with mathematical equations",
         "category" => [
-            "Level" => "professional",
+            "Level" => "Professional",
             "Length" => 24
-    ]],
-
+        ]
+    ]
 ];
 
-?>
-<?php  foreach ($courses as $cor): ?>
-    <article class="card">
-   <img src="<?= $cor["image"] ?>" alt="<?= $cor["alt"] ?>">
-   <h3><?= $cor["title"]?></h3>
-   <p><?= $cor["description"] ?></p>
-   <span><?= $cor["category"]["Level"] ?></span>
-<span><?= $cor["category"]["Length"] ?></span>
-   </article>
-<?php endforeach; ?>
-
-
-<?php
-
-
 $filt = getCoursesByLevel($courses, "Beginner");
-
-foreach ($filt as $final) {
-    echo $final["title"] . "<br>";
-}
-
-
 $nwtitl = getCourseSummaries($courses);
-
-foreach ($nwtitl as $last) {
-    echo $last . "<br>";
-}
-
-
 $redu = getTotalWeeks($courses);
 
-echo "<p>The sum is " . $redu . "</p>";
-
-
-echo formatDuration(6);
-
+require_once 'functions.php';
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -89,6 +63,7 @@ echo formatDuration(6);
     <nav>
         <a href="#home">Home</a>
         <a href="#courses">Courses</a>
+        <a href="#beginner">Beginner</a>
         <a href="#about">About</a>
     </nav>
 </header>
@@ -125,7 +100,60 @@ echo formatDuration(6);
         </div>
 
         <div class="card-row">
-            <!-- PHP-generated course cards appear here -->
+
+            <?php foreach ($courses as $cor): ?>
+                <article class="card">
+                    <img src="<?= $cor["image"] ?>" alt="<?= $cor["alt"] ?>">
+                    <h3><?= $cor["title"] ?></h3>
+                    <p><?= $cor["description"] ?></p>
+                    <span><?= $cor["category"]["Level"] ?></span>
+                    <span><?= formatDuration($cor["category"]["Length"]) ?></span>
+                </article>
+            <?php endforeach; ?>
+
+        </div>
+    </section>
+
+    <section class="courses-section" id="beginner">
+        <div class="section-heading">
+            <p class="tag">START WITH THE BASICS</p>
+            <h2>Beginner Courses</h2>
+            <p>Courses suitable for beginners.</p>
+        </div>
+
+        <div class="card-row">
+
+            <?php foreach ($filt as $cor): ?>
+                <article class="card">
+                    <img src="<?= $cor["image"] ?>" alt="<?= $cor["alt"] ?>">
+                    <h3><?= $cor["title"] ?></h3>
+                    <p><?= $cor["description"] ?></p>
+                    <span><?= $cor["category"]["Level"] ?></span>
+                    <span><?= formatDuration($cor["category"]["Length"]) ?></span>
+                </article>
+            <?php endforeach; ?>
+
+        </div>
+    </section>
+
+    <section class="courses-section">
+        <div class="section-heading">
+            <p class="tag">QUICK OVERVIEW</p>
+            <h2>Course at a glance</h2>
+        </div>
+
+        <ul>
+            <?php foreach ($nwtitl as $last): ?>
+                <li><?= $last ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+
+    <section class="courses-section">
+        <div class="section-heading">
+            <p class="tag">YOUR LEARNING JOURNEY</p>
+            <h2>Total Study Time</h2>
+            <p>Total study time: <?= $redu ?> weeks</p>
         </div>
     </section>
 
